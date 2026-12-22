@@ -19,13 +19,15 @@
 ├── style.css        # 页面样式
 ├── README.md        # 项目说明
 ├── wrangler.jsonc   # Cloudflare Workers 配置
+├── src/worker.js    # 将请求转发给静态资源
+├── scripts/         # 部署前生成 dist/
 └── assets/
     ├── game.js      # 游戏逻辑
     ├── matter.min.js
     └── lv01.png ~ lv10.png
 ```
 
-根目录只保留页面、样式、说明和部署配置；游戏脚本、物理引擎与头像都位于 `assets/`。
+根目录只保留页面、样式、说明和部署配置；Worker 入口、构建脚本以及游戏素材分别放在 `src/`、`scripts/` 和 `assets/`。
 
 ## 技术
 
