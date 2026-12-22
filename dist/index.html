@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>合成大红中 · 头像合成对对碰</title>
+  <meta name="description" content="合成大西瓜玩法的头像合成小游戏：把相同头像撞在一起，一路合成大红中！" />
+  <link rel="icon" href="assets/lv10.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>合成<span class="brand-red">大红中</span></h1>
+        <p class="brand-sub">头像合成 · 对对碰</p>
+      </div>
+
+      <div class="hud">
+        <div class="hud-card">
+          <span class="hud-label">分数</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">最高</span>
+          <strong id="best">0</strong>
+        </div>
+        <div class="hud-card hud-next">
+          <span class="hud-label">下一个</span>
+          <img id="nextImg" src="assets/lv01.png" alt="下一个头像" />
+        </div>
+        <div class="hud-actions">
+          <button id="soundBtn" class="icon-btn" aria-label="关闭音效" title="关闭音效">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6.5 8.5H3.5v7h3L11 19V5Z" fill="currentColor" stroke="none" />
+              <path class="sound-wave" d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.5 8.5 0 0 1 0 12" />
+              <path class="sound-slash" d="M15.5 9.5 20.5 14.5M20.5 9.5 15.5 14.5" />
+            </svg>
+          </button>
+          <button id="restartBtn" class="icon-btn" aria-label="重新开始" title="重新开始">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 11a8.5 8.5 0 1 1 2.6 6.4" />
+              <path d="M3.2 6.5v5h5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="field-frame">
+        <div class="game-wrap" id="gameWrap">
+          <canvas id="game" aria-label="游戏区域：点击或拖动投放头像">你的浏览器不支持 Canvas。</canvas>
+
+          <div id="banner9" class="banner9" role="status" aria-live="assertive">
+            <div class="banner9-inner">恭喜你，合成了<span class="hl-gold">亮</span>好！</div>
+          </div>
+
+          <div id="startOverlay" class="overlay">
+            <div class="panel">
+              <p class="kicker">同款玩法 · 全新头像</p>
+              <h2 class="start-title">合成<span class="hl-red">大红中</span></h2>
+              <p class="start-desc">点击或拖动投放头像<br />两个相同头像碰到一起，就会合成升级</p>
+              <p class="start-tip">目标：一路合出传说中的「红中」</p>
+              <button id="startBtn" class="btn btn-primary">开始游戏</button>
+            </div>
+          </div>
+
+          <div id="overOverlay" class="overlay hidden">
+            <div class="panel">
+              <p class="kicker">本局结束</p>
+              <h2 class="over-title">游戏结束</h2>
+              <p class="over-score">本局得分 <b id="finalScore">0</b></p>
+              <p class="over-best" id="newBest" hidden>🎉 新纪录！</p>
+              <button id="againBtn" class="btn btn-primary">再来一局</button>
+            </div>
+          </div>
+
+          <div id="winOverlay" class="overlay hidden">
+            <div class="panel win-panel">
+              <p class="kicker">传说级合成</p>
+              <h2 class="win-title">恭喜你，合成大<span class="hl-red-big">红中</span></h2>
+              <p class="win-desc">全场最靓的仔就是你！</p>
+              <div class="win-actions">
+                <button id="continueBtn" class="btn btn-ghost">继续游戏</button>
+                <button id="winAgainBtn" class="btn btn-primary">再来一局</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">点击 / 拖动投放 · 相同头像碰撞合成 · 冲击大红中</footer>
+  </div>
+
+  <script src="vendor/matter.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
