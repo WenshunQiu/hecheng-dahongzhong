@@ -47,17 +47,10 @@ python -m http.server 8000
 
 ## 部署到 Cloudflare Workers
 
-Cloudflare 构建环境中不会自动生成 `dist/`。部署命令需要先运行 `scripts/build.mjs`，它会把页面、样式和 `assets/` 复制到 `dist/`；生成目录已被 Git 忽略。
+Wrangler 会通过配置中的构建命令自动运行 `scripts/build.mjs`，将页面、样式和 `assets/` 复制到 `dist/`；生成目录已被 Git 忽略。Cloudflare Workers 的 **Deploy command** 保持 `npx wrangler deploy` 即可。
 
-在 Cloudflare Workers 的 Git 构建设置中，将 **Deploy command** 设置为：
-
-```text
-node ./scripts/build.mjs && npx wrangler deploy
-```
-
-本机部署或检查时也先运行构建脚本：
+本机部署或检查时直接运行 Wrangler：
 
 ```bash
-node ./scripts/build.mjs
 npx wrangler deploy --dry-run
 ```

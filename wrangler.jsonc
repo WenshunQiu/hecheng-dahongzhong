@@ -2,6 +2,9 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "hecheng-dahongzhong",
   "compatibility_date": "2026-12-17",
+  "build": {
+    "command": "node ./scripts/build.mjs"
+  },
   "assets": {
     "directory": "./dist"
   }
