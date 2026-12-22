@@ -4,7 +4,6 @@
 .wrangler
 dist
 vendor
-game.js
 .nojekyll
 .gitignore
 README.md

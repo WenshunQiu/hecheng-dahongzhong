@@ -47,18 +47,17 @@ python -m http.server 8000
 
 ## 部署到 Cloudflare Workers
 
-站点直接从根目录发布，`wrangler.jsonc` 使用仓库外的 `../dist` 作为 Cloudflare 资源目录：
+Cloudflare 构建环境中不会自动生成 `dist/`。部署命令需要先运行 `scripts/build.mjs`，它会把页面、样式和 `assets/` 复制到 `dist/`；生成目录已被 Git 忽略。
 
-```powershell
-# 在仓库根目录执行：生成只含站点文件的临时发布目录
-$dist = Join-Path (Split-Path -Parent (Get-Location)) 'dist'
-if (Test-Path -LiteralPath $dist) { Remove-Item -LiteralPath $dist -Recurse -Force }
-New-Item -ItemType Directory -Path $dist | Out-Null
-Copy-Item -LiteralPath 'index.html','style.css' -Destination $dist
-Copy-Item -LiteralPath 'assets' -Destination $dist -Recurse
+在 Cloudflare Workers 的 Git 构建设置中，将 **Deploy command** 设置为：
 
-npx wrangler login
-npx wrangler deploy
+```text
+node ./scripts/build.mjs && npx wrangler deploy
 ```
 
-`dist/` 位于仓库外，不需要提交；Workers 只会上传页面、样式和 `assets/` 内容。
+本机部署或检查时也先运行构建脚本：
+
+```bash
+node ./scripts/build.mjs
+npx wrangler deploy --dry-run
+```
