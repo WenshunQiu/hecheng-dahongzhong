@@ -1,0 +1,12 @@
+# Cloudflare 不需要上传的文件
+
+.git
+.wrangler
+dist
+vendor
+game.js
+.nojekyll
+.gitignore
+README.md
+wrangler.jsonc
+assets/game.js.map
