@@ -39,3 +39,18 @@ python -m http.server 8000
 ## 素材
 
 `assets/lv01.png` ~ `assets/lv10.png` 由 `头像贴纸素材包` 中的 10 张头像整理而来。
+
+## 部署到 Cloudflare Workers
+
+仓库已经提交可直接发布的静态资源 `dist/`。Cloudflare Workers 的配置位于根目录 `wrangler.jsonc`，资源目录明确指向 `./dist`。
+
+```powershell
+npx wrangler login
+npx wrangler deploy
+```
+
+也可以不登录交互式 CLI，在 Cloudflare 控制台通过 **Workers & Pages** 导入 Git 仓库；构建命令留空，部署命令使用 `npx wrangler deploy`。部署前可运行以下命令检查配置：
+
+```powershell
+npx wrangler deploy --dry-run
+```
